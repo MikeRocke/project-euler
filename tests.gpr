@@ -1,0 +1,6 @@
+with "euler";
+
+project Tests is
+   for Main use ("test_runner.adb")
+   for Source_Dirs use ("tests")
+end Tests;

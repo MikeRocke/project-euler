@@ -1,0 +1,17 @@
+name = "tests"
+description = ""
+version = "0.1.0-dev"
+
+authors = ["michael rocke"]
+maintainers = ["michael rocke <mikerocke1989@gmail.com>"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = ""
+tags = []
+
+executables = ["tests"]
+
+[[depends-on]]
+euler = "*"
+
+[[pins]]
+euler = { path='..' }
