@@ -13,4 +13,5 @@ package Puzzle_Tests is
    procedure Test_Puzzle1 (T : in out Test_Cases.Test_Case'Class);
    procedure Test_Puzzle2 (T : in out Test_Cases.Test_Case'Class);
    procedure Test_Puzzle3 (T : in out Test_Cases.Test_Case'Class);
+
 end Puzzle_Tests;

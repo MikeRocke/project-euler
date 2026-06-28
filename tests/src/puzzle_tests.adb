@@ -2,19 +2,26 @@ with AUnit.Assertions; use AUnit.Assertions;
 with Puzzles;          use Puzzles;
 
 package body Puzzle_Tests is
+   generic
+      type T is private;
+   procedure Assert_Equals (Actual : T; Expected : T);
+
+   procedure Assert_Equals (Actual : T; Expected : T) is
+   begin
+      Assert
+        (Actual = Expected,
+         "Expecting " & Expected'Image & " to equal " & Actual'Image);
+   end Assert_Equals;
+
+   procedure Assert_Equals_LLI is new Assert_Equals (T => Long_Long_Integer);
 
    procedure Register_Tests (T : in out Puzzle_Test) is
       use AUnit.Test_Cases.Registration;
    begin
       Register_Routine (T, Test_Puzzle1'Access, "Puzzle 1 Test");
       Register_Routine (T, Test_Puzzle2'Access, "Puzzle 2 Test");
+      Register_Routine (T, Test_Puzzle3'Access, "Puzzle 3 Test");
    end Register_Tests;
-
-   procedure Test_Puzzle2 (T : in out Test_Cases.Test_Case'Class) is
-   begin
-      Assert (Puzzle2 (5) = 2, "Sum the even fibonacci < 5 is 2");
-      Assert (Puzzle2 (100) = 44, "Sum the even fibonacci < 100 is 44");
-   end Test_Puzzle2;
 
    function Name (T : Puzzle_Test) return Message_String is
    begin
@@ -27,4 +34,17 @@ package body Puzzle_Tests is
         (Puzzle1 (10) = 23,
          "Checking Multiples of 3 and 5 for values under 10");
    end Test_Puzzle1;
+
+   procedure Test_Puzzle2 (T : in out Test_Cases.Test_Case'Class) is
+   begin
+      Assert_Equals_LLI (Puzzle2 (5), 2);
+      Assert_Equals_LLI (Puzzle2 (100), 44);
+   end Test_Puzzle2;
+
+   procedure Test_Puzzle3 (T : in out Test_Cases.Test_Case'Class) is
+   begin
+      Assert_Equals_LLI (Puzzle3 (13195), 29);
+      Assert_Equals_LLI (Puzzle3(600851475143), 6857);
+   end Test_Puzzle3;
+
 end Puzzle_Tests;

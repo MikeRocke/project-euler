@@ -1,3 +1,4 @@
+with Ada.Text_IO; use Ada.Text_IO;
 package body Puzzles is
 
    function Puzzle0 (N : Long_Long_Integer) return Long_Long_Integer is
@@ -28,6 +29,20 @@ package body Puzzles is
       end loop;
       return Sum;
    end Puzzle2;
+
+   function Puzzle3 (N : Long_Long_Integer) return Long_Long_Integer is
+      Answer : Long_Long_Integer := N;
+      Divisor : Long_Long_Integer := 2;
+   begin
+      -- for Divisor in 2 .. N loop
+      while Divisor < Answer loop
+         while Answer mod Divisor = 0 loop
+            Answer := Answer / Divisor;
+         end loop;
+         Divisor := Divisor + 1;
+      end loop;
+      return Answer;
+   end Puzzle3;
 
    function Sum (N : Long_Long_Integer) return Long_Long_Integer is
    begin
