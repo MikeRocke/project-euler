@@ -10,5 +10,7 @@ package Puzzle_Tests is
    procedure Register_Tests (T : in out Puzzle_Test);
    function Name (T : Puzzle_Test) return Message_String;
 
-   procedure Test_Puzzle0 (T : in out Test_Cases.Test_Case'Class);
+   procedure Test_Puzzle1 (T : in out Test_Cases.Test_Case'Class);
+   procedure Test_Puzzle2 (T : in out Test_Cases.Test_Case'Class);
+   procedure Test_Puzzle3 (T : in out Test_Cases.Test_Case'Class);
 end Puzzle_Tests;
