@@ -14,6 +14,7 @@ package body Puzzle_Tests is
    end Assert_Equals;
 
    procedure Assert_Equals_LLI is new Assert_Equals (T => Long_Long_Integer);
+   procedure Assert_Equals_Natural is new Assert_Equals (T => Natural);
 
    procedure Register_Tests (T : in out Puzzle_Test) is
       use AUnit.Test_Cases.Registration;
@@ -21,6 +22,7 @@ package body Puzzle_Tests is
       Register_Routine (T, Test_Puzzle1'Access, "Puzzle 1 Test");
       Register_Routine (T, Test_Puzzle2'Access, "Puzzle 2 Test");
       Register_Routine (T, Test_Puzzle3'Access, "Puzzle 3 Test");
+      Register_Routine (T, Test_Puzzle4'Access, "Puzzle 4 Test");
    end Register_Tests;
 
    function Name (T : Puzzle_Test) return Message_String is
@@ -44,7 +46,13 @@ package body Puzzle_Tests is
    procedure Test_Puzzle3 (T : in out Test_Cases.Test_Case'Class) is
    begin
       Assert_Equals_LLI (Puzzle3 (13195), 29);
-      Assert_Equals_LLI (Puzzle3(600851475143), 6857);
+      Assert_Equals_LLI (Puzzle3 (600851475143), 6857);
    end Test_Puzzle3;
+
+   procedure Test_Puzzle4 (T : in out Test_Cases.Test_Case'Class) is
+   begin
+      Assert_Equals_Natural (Puzzle4 (2), 9009);
+      Assert_Equals_Natural (Puzzle4 (3), 9009);
+   end Test_Puzzle4;
 
 end Puzzle_Tests;

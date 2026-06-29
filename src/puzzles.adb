@@ -1,4 +1,5 @@
 with Ada.Text_IO; use Ada.Text_IO;
+
 package body Puzzles is
 
    function Puzzle0 (N : Long_Long_Integer) return Long_Long_Integer is
@@ -31,7 +32,7 @@ package body Puzzles is
    end Puzzle2;
 
    function Puzzle3 (N : Long_Long_Integer) return Long_Long_Integer is
-      Answer : Long_Long_Integer := N;
+      Answer  : Long_Long_Integer := N;
       Divisor : Long_Long_Integer := 2;
    begin
       -- for Divisor in 2 .. N loop
@@ -43,6 +44,38 @@ package body Puzzles is
       end loop;
       return Answer;
    end Puzzle3;
+
+   function Puzzle4 (N : Natural) return Natural is
+      Max_N  : Natural := 10 ** N;
+      Min_N  : Natural := 10 ** (N - 1);
+      Result : Natural := 0;
+   begin
+      for I in reverse Min_N .. Max_N loop
+         for J in reverse Min_N .. Max_N loop
+            if Is_Palindrome (I * J) and then (I * J) > Result then
+               Result := I * J;
+               Put (I'Image);
+               Put (" x ");
+               Put (J'Image);
+               New_Line;
+            end if;
+         end loop;
+      end loop;
+      return Result;
+   end Puzzle4;
+
+   function Is_Palindrome (N : Natural) return Boolean is
+      Original_N : Natural := N;
+      Reversed   : Natural := 0;
+      Remainder  : Natural;
+   begin
+      while Original_N > 0 loop
+         Remainder := Original_N mod 10;
+         Reversed := (Reversed * 10) + Remainder;
+         Original_N := Original_N / 10;
+      end loop;
+      return N = Reversed;
+   end Is_Palindrome;
 
    function Sum (N : Long_Long_Integer) return Long_Long_Integer is
    begin
