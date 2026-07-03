@@ -4,6 +4,7 @@ package Puzzles is
    function Puzzle2 (N : Integer) return Long_Long_Integer;
    function Puzzle3 (N : Long_Long_Integer) return Long_Long_Integer;
    function Puzzle4 (N : Natural) return Natural;
+   function Puzzle5 (N : Natural) return Natural;
 private
    function Sum (N : Long_Long_Integer) return Long_Long_Integer;
    function Is_Palindrome (N : Natural) return Boolean;

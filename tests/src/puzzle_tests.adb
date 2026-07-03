@@ -23,6 +23,7 @@ package body Puzzle_Tests is
       Register_Routine (T, Test_Puzzle2'Access, "Puzzle 2 Test");
       Register_Routine (T, Test_Puzzle3'Access, "Puzzle 3 Test");
       Register_Routine (T, Test_Puzzle4'Access, "Puzzle 4 Test");
+      Register_Routine (T, Test_Puzzle5'Access, "Puzzle 5 Test");
    end Register_Tests;
 
    function Name (T : Puzzle_Test) return Message_String is
@@ -52,7 +53,13 @@ package body Puzzle_Tests is
    procedure Test_Puzzle4 (T : in out Test_Cases.Test_Case'Class) is
    begin
       Assert_Equals_Natural (Puzzle4 (2), 9009);
-      Assert_Equals_Natural (Puzzle4 (3), 9009);
+      Assert_Equals_Natural (Puzzle4 (3), 906609);
    end Test_Puzzle4;
+
+   procedure Test_Puzzle5 (T : in out Test_Cases.Test_Case'Class) is
+   begin
+      Assert_Equals_Natural (Puzzle5 (10), 2520);
+      Assert_Equals_Natural (Puzzle5 (20), 232792560);
+   end;
 
 end Puzzle_Tests;

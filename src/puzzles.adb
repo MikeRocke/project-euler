@@ -54,15 +54,25 @@ package body Puzzles is
          for J in reverse Min_N .. Max_N loop
             if Is_Palindrome (I * J) and then (I * J) > Result then
                Result := I * J;
-               Put (I'Image);
-               Put (" x ");
-               Put (J'Image);
-               New_Line;
             end if;
          end loop;
       end loop;
       return Result;
    end Puzzle4;
+
+   function Puzzle5 (N : Natural) return Natural is
+      Result : Natural := N;
+      Found  : Boolean := false;
+   begin
+      while not Found loop
+         Result := Result + 1;
+         Found := true;
+         for K in 1 .. N loop
+            Found := Found and ((Result mod K) = 0);
+         end loop;
+      end loop;
+      return Result;
+   end Puzzle5;
 
    function Is_Palindrome (N : Natural) return Boolean is
       Original_N : Natural := N;
