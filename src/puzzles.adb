@@ -1,5 +1,3 @@
-with Ada.Text_IO; use Ada.Text_IO;
-
 package body Puzzles is
 
    function Puzzle0 (N : Long_Long_Integer) return Long_Long_Integer is
@@ -62,17 +60,23 @@ package body Puzzles is
 
    function Puzzle5 (N : Natural) return Natural is
       Result : Natural := N;
-      Found  : Boolean := false;
+      Found  : Boolean := False;
    begin
       while not Found loop
          Result := Result + 1;
-         Found := true;
+         Found := True;
          for K in 1 .. N loop
             Found := Found and ((Result mod K) = 0);
          end loop;
       end loop;
       return Result;
    end Puzzle5;
+
+   function Puzzle6 (N : Long_Long_Integer) return Long_Long_Integer is
+      Sum_N : constant Long_Long_Integer := Sum (N);
+   begin
+      return (Sum_N ** 2) - Sum_Squares (Natural (N));
+   end Puzzle6;
 
    function Is_Palindrome (N : Natural) return Boolean is
       Original_N : Natural := N;
@@ -91,5 +95,10 @@ package body Puzzles is
    begin
       return (N * (N + 1)) / 2;
    end Sum;
+
+   function Sum_Squares (N : Natural) return Long_Long_Integer is
+   begin
+      return Long_Long_Integer (N * (N + 1) * (2 * N + 1)) / 6;
+   end Sum_Squares;
 
 end Puzzles;
